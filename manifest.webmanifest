@@ -1,18 +1,14 @@
 {
-  "name": "Berfista - Your Little World",
+  "name": "Berfista - Berfin'in Küçük Dünyası",
   "short_name": "Berfista",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#fff9fb",
+  "background_color": "#fff8fc",
   "theme_color": "#f7e9ef",
   "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    {"src":"icon-180.png","sizes":"180x180","type":"image/png","purpose":"any"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
   ]
 }
