@@ -17,10 +17,10 @@ async function render(){
  if(tab==="home"){
   const p=await get("profile")||{},water=await get("water")||{count:0,goal:8},mood=await get("mood")||{};
   view.innerHTML=`<section class="hero"><div class="date-line">${dateTR(today())}</div><h2>Merhaba ${esc(p.name||"Berfin")} ♡</h2><p>Bugün kendin için güzel bir şey yap.</p></section>
-  <div class="section-head"><h3>Bugünün küçük hedefleri</h3><span class="pill">my day</span></div><div class="grid">${tile("💧","Su takibim",`${water.count}/${water.goal} bardak`,`water`)}${tile("🌸","Ruh halim",mood[today()]||"Bugün nasıl hissediyorsun?","mood")}${tile("💗","Mert'e puanım","Bugünü değerlendir","love")}${tile("🌙","Uyku takibim","Uyku saatlerini kaydet","sleep")}</div>
-  <div class="section-head"><h3>Benim dünyam</h3><span class="pill">explore</span></div><div class="grid">${tile("🎬","Film & diziler","İzleme listem","watch")}${tile("📚","Kitaplarım","Okuma takibi","books")}${tile("📔","Günlüğüm","Anılarını sakla","journal")}${tile("🗓️","Takvimim","Özel günler ve notlar","calendar")}${tile("🧴","Bakım rutinim","Cilt & makyaj","care")}${tile("👗","Kombinlerim","Kıyafet arşivi","outfits")}</div>`;
+  <section class="love-note"><span>♡</span><p>Seni seviyorum Berfin.</p><small>— Mert</small></section><div class="section-head"><h3>Bugünün küçük hedefleri</h3><span class="pill">my day</span></div><div class="grid">${tile("💧","Su takibim",`${water.count}/${water.goal} bardak`,`water`)}${tile("🌸","Ruh halim",mood[today()]||"Bugün nasıl hissediyorsun?","mood")}${tile("💗","Mert'e puanım","Bugünü değerlendir","love")}${tile("🌙","Uyku takibim","Uyku saatlerini kaydet","sleep")}</div>
+  <section class="mert-hit-card"><div class="hit-sparkle" aria-hidden="true">✨ 💗 ✨</div><h3>Mert'e vur!</h3><p>Bir dokunuşla minik bir şaplak gönder. 😼</p><button class="hit-button" data-action="hitMert">👋 Mert'e Vur!</button></section><div class="section-head"><h3>Benim dünyam</h3><span class="pill">explore</span></div><div class="grid">${tile("🎬","Film & diziler","İzleme listem","watch")}${tile("📚","Kitaplarım","Okuma takibi","books")}${tile("📔","Günlüğüm","Anılarını sakla","journal")}${tile("🗓️","Takvimim","Özel günler ve notlar","calendar")}${tile("🧴","Bakım rutinim","Cilt & makyaj","care")}${tile("👗","Kombinlerim","Kıyafet arşivi","outfits")}</div>`;
  }else if(tab==="profile"){
-  const p=await get("profile")||{},m=await get("mert")||{};view.innerHTML=`<h2>Benim profillerim ♡</h2><p class="muted">Bu küçük dünya sizin için.</p><section class="panel"><div class="profile-row">${photoHTML(p.photo)}<div><b>${esc(p.name||"Berfin")}</b><div class="muted">Benim profilim</div></div><button class="secondary" data-action="editProfile">Düzenle</button></div><div class="profile-row">${photoHTML(m.photo,"💗")}<div><b>${esc(m.name||"Mert")}</b><div class="muted">Sevgilim</div></div><button class="secondary" data-action="editMert">Düzenle</button></div></section><div class="section-head"><h3>Berfista ayarları</h3></div><section class="panel"><button class="item-title" data-action="export">Verilerimi yedekle ↓</button><p class="muted">Kayıtlar bu iPhone'da saklanır.</p></section>`;
+  const p=await get("profile")||{},m=await get("mert")||{};view.innerHTML=`<h2>Benim profillerim ♡</h2><p class="muted">Bu küçük dünya sizin için.</p><section class="panel"><div class="profile-row">${photoHTML(p.photo)}<div><b>${esc(p.name||"Berfin")}</b><div class="muted">Benim profilim</div></div><button class="secondary" data-action="editProfile">Düzenle</button></div><div class="profile-row">${photoHTML(m.photo,"💗")}<div><b>${esc(m.name||"Mert")}</b><div class="muted">Sevgilim</div></div><button class="secondary" data-action="editMert">Düzenle</button></div></section><div class="section-head"><h3>Berfista ayarları</h3></div><section class="panel"><div class="backup-actions"><button class="primary" data-action="export">Yedek oluştur ↓</button><button class="secondary" data-action="import">Yedeği geri yükle ↑</button></div><p class="muted">Yedek dosyası yalnızca bu iPhone'da oluşturulur. Fotoğraflar ve kayıtlar da dosyaya dahil edilir. Yedekleme için internet gerekmez.</p></section>`;
  }else if(tab==="lists"){
   view.innerHTML=`<h2>Listelerim ♡</h2><div class="grid">${tile("🎬","Film & diziler","İzleme listesi","watch")}${tile("📚","Kitaplarım","Okuma listesi","books")}${tile("👗","Kombinlerim","Fotoğraflı arşiv","outfits")}${tile("🛍️","İstek listem","Favori ve istekler","wishlist")}${tile("🧴","Bakım rutinim","Cilt ve makyaj","care")}${tile("🌱","Alışkanlıklarım","Günlük rutinler","habits")}</div>`;
  }else if(tab==="notes"||tab==="journal") await renderJournal();
@@ -52,6 +52,10 @@ $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")$("#modal").cl
 $(".modal-close").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();$("#modal").close()});
 function resizeImage(file,maxSide=1100,quality=.78){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(reader.error);reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error("Fotoğraf açılamadı"));img.onload=()=>{const scale=Math.min(1,maxSide/Math.max(img.width,img.height));const canvas=document.createElement("canvas");canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL("image/jpeg",quality))};img.src=reader.result};reader.readAsDataURL(file)})}
 async function action(a,el){
+ if(a==="hitMert"){
+  openModal(`<div class="slap-scene"><div class="slap-stars">✦　💥　✦</div><div class="slap-emoji" aria-label="Şaplak efekti">👋</div><div class="slap-face">😵‍💫</div><h2>ŞAP! 💗</h2><p class="muted">Mert'e minik bir şaplak geldi!</p><p class="slap-message">Ama Mert seni yine de çok seviyor. 🥹</p><button class="primary full" type="button" data-close-slap>Tamam, barıştık ♡</button></div>`,()=>{});
+  return;
+ }
  if(a==="journal"){setTab("notes");return}
  if(a==="calendar"){setTab("calendar");return}
  if(a==="editProfile"||a==="editMert"){const key=a==="editProfile"?"profile":"mert",v=await get(key)||{},title=key==="profile"?"Berfin'in profili":"Mert'in profili";openModal(`<h2>${title}</h2><label>İsim</label><input name="name" value="${esc(v.name||(key==="mert"?"Mert":"Berfin"))}" required><label>Doğum tarihi</label><input type="date" name="birthday" value="${v.birthday||""}"><label>Profil fotoğrafı</label><input type="file" name="photo" accept="image/*"><button class="primary full">Kaydet</button>`,async f=>{let photo=v.photo||"";const file=f.get("photo");if(file&&file.size)photo=await resizeImage(file,700,.78);await set(key,{name:f.get("name"),birthday:f.get("birthday"),photo})});return}
@@ -68,9 +72,32 @@ async function action(a,el){
  if(a==="editNote"){const i=+el.dataset.index,arr=await get("notes")||[],v=arr[i];if(!v)return;openModal(`<h2>Günlüğü düzenle 📔</h2><label>Başlık</label><input name="title" value="${esc(v.title)}" required><label>Tarih</label><input name="date" type="date" value="${v.date||today()}" required><label>Fotoğrafı değiştir</label><input name="photo" type="file" accept="image/*"><label>Yazın</label><textarea name="body">${esc(v.body||"")}</textarea><button class="primary full">Değişiklikleri kaydet</button>`,async f=>{const file=f.get("photo");if(file&&file.size)v.photo=await resizeImage(file,1200,.76);v.title=f.get("title");v.date=f.get("date");v.body=f.get("body");arr[i]=v;await set("notes",arr)});return}
  if(["watch","books","outfits","wishlist","care","habits"].includes(a)){await renderCollection(a,{watch:"Film & diziler",books:"Kitaplarım",outfits:"Kombinlerim",wishlist:"İstek listem",care:"Bakım rutinim",habits:"Alışkanlıklarım"}[a],"Ekle","♡");return}
  if(a==="sleep"){openModal(`<h2>Uyku takibim 🌙</h2><label>Uykuya dalış</label><input type="time" name="start" required><label>Uyanış</label><input type="time" name="end" required><button class="primary full">Kaydet</button>`,async f=>set("sleep:"+today(),{start:f.get("start"),end:f.get("end")}));return}
- if(a==="export"){const data=Object.fromEntries(await all()),blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download="berfista-yedek.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return}
+ if(a==="export"){
+  const records=Object.fromEntries(await all());
+  const backup={app:"BERFISTA",formatVersion:1,exportedAt:new Date().toISOString(),records};
+  const blob=new Blob([JSON.stringify(backup)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),link=document.createElement("a");
+  link.href=url;link.download=`berfista-yedek-${today()}.json`;document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);toast("Yedek dosyası hazır ♡");return
+ }
+ if(a==="import"){
+  const picker=document.createElement("input");picker.type="file";picker.accept=".json,application/json";
+  picker.onchange=async()=>{
+   const file=picker.files&&picker.files[0];if(!file)return;
+   try{
+    const parsed=JSON.parse(await file.text());
+    const records=parsed&&parsed.app==="BERFISTA"?parsed.records:parsed;
+    if(!records||typeof records!=="object"||Array.isArray(records)||Object.keys(records).length===0)throw new Error("Geçersiz yedek dosyası");
+    if(!confirm("Bu iPhone'daki mevcut BERFISTA kayıtları seçtiğin yedekle değiştirilecek. Önce mevcut verilerini yedeklediğinden emin ol. Devam edilsin mi?"))return;
+    await new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite"),store=tx.objectStore(STORE);store.clear();for(const [key,value] of Object.entries(records))store.put(value,key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error("Yedek geri yüklenemedi"))});
+    await render();toast("Yedek başarıyla geri yüklendi ♡");
+   }catch(err){console.error(err);alert("Yedek açılamadı. BERFISTA yedek JSON dosyasını seçtiğinden emin ol.")}
+  };
+  picker.click();return
+ }
 }
 document.addEventListener("click",async e=>{
+ const closeSlap=e.target.closest("[data-close-slap]");if(closeSlap){$("#modal").close();return}
  const nav=e.target.closest("[data-tab]");if(nav){setTab(nav.dataset.tab);return}
  const month=e.target.closest("[data-month]");if(month){calendarCursor.setMonth(calendarCursor.getMonth()+Number(month.dataset.month));await renderCalendar();return}
  const act=e.target.closest("[data-action]");if(act){await action(act.dataset.action,act);return}
