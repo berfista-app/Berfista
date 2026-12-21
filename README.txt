@@ -1,20 +1,20 @@
-BERFISTA PWA - Kurulum notları
+BERFISTA v3 - Takvim, günlük ve görünüm düzeltmeleri
 
-Bu klasör, Berfista'nın ilk çalışan PWA prototipidir.
-Dosyalar: index.html, styles.css, app.js, manifest.webmanifest, sw.js, icon.svg.
+Bu paket, mevcut BERFISTA GitHub Pages deposundaki dosyaların üzerine yazılmak üzere hazırlanmıştır.
 
-Yayınlama:
-1. Bir GitHub hesabı açın.
-2. Yeni bir PUBLIC repository oluşturun (ör. berfista).
-3. Bu ZIP'i bilgisayarda açıp içindeki dosyaları repo köküne yükleyin.
-4. Repository > Settings > Pages > Deploy from a branch > main / root seçin.
-5. GitHub Pages HTTPS adresi oluşunca iPhone Safari'de açın.
-6. Paylaş > Ana Ekrana Ekle.
+Yükleyin:
+- index.html
+- app.js
+- styles.css
+- sw.js
+- manifest.webmanifest
+- icon-v3.svg
+- icon-180-v3.png
+- icon-512-v3.png
+- berfista-pattern.svg
 
-Veriler IndexedDB ile bu cihazın tarayıcısında tutulur. Safari geçmişini/site verilerini silmek verileri silebilir. Düzenli olarak Profil > Verilerimi yedekle seçeneğini kullanın.
-
-Notlar:
-- Bu bir ilk sürümdür. Bazı modüller temel kayıt/ekleme düzeyindedir; tüm ileri takip özellikleri henüz tamamlanmamıştır.
-- Fotoğraf ekleme şu anda profil fotoğraflarında çalışır.
-- iOS PWA'da arka plan/kapalı uygulama bildirimleri garanti değildir.
-- Google Fonts internet varsa yüklenir; çevrimdışında sistem yazı tipleri kullanılır.
+ÖNEMLİ:
+- Eski IndexedDB veritabanı adı (berfista-db / records) korunmuştur. Eski profil, not, kombin ve diğer kayıtlar silinmez.
+- Takvim etkinlikleri calendarEvents anahtarında; günlük yazıları notes anahtarında saklanır.
+- Günlük ve kombin fotoğrafları cihazda küçültülerek saklanır.
+- iPhone ana ekran simgesi eski önbellekten görünürse, önce uygulama içindeki Profil > Verilerimi yedekle ile yedek alın. Ardından ana ekrandaki eski kısayolu kaldırıp Safari'de siteyi yeniden açın ve Paylaş > Ana Ekrana Ekle yapın. Web sitesi verilerini/Safari geçmişini silmeyin.
